@@ -1,8 +1,16 @@
+
+import { ClientsService } from '../services/ClientsService';
 import './ExploreContainer.css';
 
 interface ContainerProps { }
 
-const ExploreContainer: React.FC<ContainerProps> = () => {
+const ExploreContainer: React.FC<ContainerProps> =  () => {
+/*
+  console.log('Prueba');
+  const datos = await ClientsService.getClients();
+  console.log(datos);
+*/
+
   return (
     <div id="container">
       <strong>Ready to create an app?</strong>
