@@ -35,8 +35,11 @@ import './theme/variables.css';
 
 /* Importar bootstrap */
 import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Import de páginas */
 import ClientsPage from './pages/ClientsPage';
 import AddPage from './pages/AddPage';
+import EditClientPage from './pages/EditClientPage';
 
 
 setupIonicReact();
@@ -58,6 +61,10 @@ const App: React.FC = () => (
 
         <Route exact path="/nuevo">
           <AddPage/>
+        </Route>
+
+        <Route exact path="/editar/:id">
+          <EditClientPage/>
         </Route>
 
       </IonRouterOutlet>

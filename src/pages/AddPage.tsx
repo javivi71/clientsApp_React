@@ -1,15 +1,19 @@
 import { useState } from "react";
 import { ClientsService } from "../services/ClientsService";
-// import { useNavigate } from 'react-router-dom';
+import { useHistory } from "react-router";
+// import { useNavigate } from 'react-router-dom';  <- React Router 6
+
 
 export default function AddPage (){
     console.log("Nuevo cliente");
-
+    const history = useHistory();
     const [client, setClient] = useState({name:'',email:'',phone:''})
 
 const save = async () => {
     await ClientsService.addClient(client);
-    // const navigate = useNavigate();
+    // const navigate = useNavigate(); <- React Router 6
+    history.push('/clients');
+
 };
 
     return(

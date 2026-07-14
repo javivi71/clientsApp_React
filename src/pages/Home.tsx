@@ -1,15 +1,26 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import ExploreContainer from '../components/ExploreContainer';
 import './Home.css';
 
 const Home: React.FC = () => {
   return (
     <IonPage>
+
+
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Blank</IonTitle>
+          <IonTitle>Novedades</IonTitle>
+
+          <IonButtons className='navbar navbar-expand-lg bg-body-tertiary' slot="end">
+             <IonButton routerLink='/'>Inicio </IonButton>
+             <IonButton routerLink='/clients'>Clientes </IonButton>
+             <IonButton routerLink='/nuevo'>Añadir Cliente </IonButton>
+          </IonButtons>
         </IonToolbar>
+
       </IonHeader>
+
+
       <IonContent fullscreen>
         <IonHeader collapse="condense">
           <IonToolbar>
@@ -18,6 +29,7 @@ const Home: React.FC = () => {
         </IonHeader>
         <ExploreContainer />
       </IonContent>
+
     </IonPage>
   );
 };

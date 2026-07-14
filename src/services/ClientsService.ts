@@ -16,4 +16,28 @@ export class ClientsService {
       throw error;
     }
   }
+
+  static async getClient(id: number) {
+    const { data, error } = await supabase
+      .from("clients")
+      .select("*")
+      .eq("id", id)
+      .single();
+    if (error) {
+      throw error;
+    }
+    return data;
+  }
+
+  static async updateClient(id: number, client: Client) {
+    const { error } = await supabase
+      .from("clients")
+      .update(client)
+      .eq("id", id);
+
+    if (error) {
+      throw error;
+    }
+  }
+  
 } // Fin de la clase
