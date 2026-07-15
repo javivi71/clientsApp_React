@@ -15,7 +15,7 @@ import {
 export default function AddPage() {
   console.log("Nuevo cliente");
   const history = useHistory();
-  const [client, setClient] = useState({ name: "", email: "", phone: "" });
+  const [client, setClient] = useState({ name: "", email: "", phone: "", importe: 0.0 });
 
   const save = async () => {
     await ClientsService.addClient(client);
@@ -58,7 +58,9 @@ export default function AddPage() {
           <input placeholder="phone"
             onChange={(e) => setClient({ ...client, phone: e.target.value })}
           />
-
+          <input placeholder="importe"
+            onChange={(e) => setClient({ ...client, importe: Number(e.target.value)})}
+          />
           <button onClick={save}>Guardar</button>
         </div>
 

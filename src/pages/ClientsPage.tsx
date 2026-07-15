@@ -29,29 +29,24 @@ export default function ClientsPage() {
   for (let i = 1; i <= totalPages; i++) {
     pageNumbers.push(i);
   }
-// Fin de paginación
+  // Fin de paginación
 
   const loadClients = async () => {
     const datos = await ClientsService.getClients();
     setClients(datos);
   };
 
-  const deleteClient = async (id:number) => {
-    console.log('deleteClient');
-    ClientsService.deleteClient(id);
-    await loadClients();
-  }
-
-
-/*
-  useEffect(() => {
+  const deleteClient = async (id: number) => {
+    const confirmDelete = window.confirm("¿Desea eliminar este cliente?");
+    if (!confirmDelete) {
+      return;
+    }
+    await ClientsService.deleteClient(id);
     loadClients();
-    console.log("usando useEffect");
-  }, []);
-*/
+  }; // Fin deleteClient()
+
   useIonViewWillEnter(() => {
     loadClients();
-    console.log("usando useEffect");
   }, []);
 
   return (
@@ -86,7 +81,9 @@ export default function ClientsPage() {
                 <th>ID</th>
                 <th>Nombre</th>
                 <th>Correo</th>
-                <th>Acciones</th>
+                <th>Importe de facturación</th>
+                <th colSpan={2}>Acciones</th>
+                <th>Importe</th>
               </tr>
             </thead>
             <tbody>
@@ -97,20 +94,20 @@ export default function ClientsPage() {
                       <td>{cliente.id}</td>
                       <td>{cliente.name}</td>
                       <td>{cliente.email}</td>
-                      <td>
+                      <td>{cliente.importe}</td>
+                      <td colSpan={2}>
                         <IonButton routerLink={`/editar/${cliente.id}`}>
                           Editar
                         </IonButton>
                       </td>
 
                       <td>
-                        <button className="btn btn-danger"
-                          onClick={
-                             () => deleteClient(Number(cliente.id))
-                          }> 
+                        <button
+                          className="btn btn-danger"
+                          onClick={() => deleteClient(Number(cliente.id))}
+                        >
                           Eliminar
                         </button>
-
                       </td>
                     </tr>
                   ), // Funcion de flecha
@@ -121,7 +118,6 @@ export default function ClientsPage() {
 
           <div className="d-flex justify-content-center mt-3">
             {pageNumbers.map((page) => (
-
               <button
                 key={page}
                 className={
@@ -133,7 +129,6 @@ export default function ClientsPage() {
               >
                 {page}
               </button>
-
             ))}
           </div>
         </div>

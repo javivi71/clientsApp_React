@@ -14,7 +14,7 @@ import { useHistory, useParams } from "react-router";
 import { ClientsService } from "../services/ClientsService";
 
 export default function EditClientPage() {
-  const [client, setClient] = useState({ name: "", email: "", phone: "" });
+  const [client, setClient] = useState({ name: "", email: "", phone: "" , importe: 0.0});
   const { id } = useParams<{ id: string }>();
   const history = useHistory();
 
@@ -22,7 +22,7 @@ export default function EditClientPage() {
 /*   useEffect(() => {
     loadClient();
   }, []); */
-  
+
 useIonViewWillEnter(()=>{
     loadClient();
 });
@@ -84,6 +84,14 @@ useIonViewWillEnter(()=>{
               setClient({ ...client, phone: e.detail.value ?? "" })
             }
           ></IonInput>
+
+           <IonInput
+            value={client.importe}
+            onIonChange={(e) =>
+              setClient({ ...client, importe: Number(e.detail.value ?? "" )})
+            }
+          ></IonInput>
+
           <IonButton onClick={update}>Actualizar</IonButton>
         </div>
       </IonContent>
