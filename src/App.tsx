@@ -40,6 +40,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import ClientsPage from './pages/ClientsPage';
 import AddPage from './pages/AddPage';
 import EditClientPage from './pages/EditClientPage';
+import DeleteClient from './pages/DeleteClientPage';
 
 
 setupIonicReact();

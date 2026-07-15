@@ -10,14 +10,12 @@ const Home: React.FC = () => {
       <IonHeader>
         <IonToolbar>
           <IonTitle>Novedades</IonTitle>
-
           <IonButtons className='navbar navbar-expand-lg bg-body-tertiary' slot="end">
              <IonButton routerLink='/'>Inicio </IonButton>
              <IonButton routerLink='/clients'>Clientes </IonButton>
              <IonButton routerLink='/nuevo'>Añadir Cliente </IonButton>
           </IonButtons>
         </IonToolbar>
-
       </IonHeader>
 
 

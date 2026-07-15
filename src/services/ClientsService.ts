@@ -2,8 +2,13 @@ import { supabase } from "../config/supabase";
 import { Client } from "../interfaces/Client";
 
 export class ClientsService {
+
   static async getClients() {
-    const { data, error } = await supabase.from("clients").select("*");
+    const { data, error } = await supabase
+      .from("clients")
+      .select("*")
+      .order("id", { ascending: true });
+
     if (error) {
       throw error;
     }
@@ -39,5 +44,15 @@ export class ClientsService {
       throw error;
     }
   }
-  
+
+  static async deleteClient(id: number) {
+    const { error } = await supabase
+      .from("clients")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      throw error;
+    }
+  }
 } // Fin de la clase
