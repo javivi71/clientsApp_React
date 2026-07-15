@@ -16,6 +16,7 @@ import {
 export default function ClientsPage() {
   const history = useHistory();
 
+  // Paginación
   const [clients, setClients] = useState<Client[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const recordsPerPage = 5;
@@ -28,6 +29,7 @@ export default function ClientsPage() {
   for (let i = 1; i <= totalPages; i++) {
     pageNumbers.push(i);
   }
+// Fin de paginación
 
   const loadClients = async () => {
     const datos = await ClientsService.getClients();
@@ -108,7 +110,7 @@ export default function ClientsPage() {
                           }> 
                           Eliminar
                         </button>
-                        
+
                       </td>
                     </tr>
                   ), // Funcion de flecha
