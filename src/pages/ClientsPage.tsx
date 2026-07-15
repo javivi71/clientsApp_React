@@ -15,9 +15,9 @@ import {
 
 export default function ClientsPage() {
   const history = useHistory();
+  const [clients, setClients] = useState<Client[]>([]);
 
   // Paginación
-  const [clients, setClients] = useState<Client[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const recordsPerPage = 5;
   const lastIndex = currentPage * recordsPerPage;
