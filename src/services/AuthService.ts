@@ -1,6 +1,7 @@
 import { supabase } from "../config/supabase";
 
 export class AuthService {
+
   static async login(email: string, password: string) {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
@@ -24,6 +25,6 @@ export class AuthService {
   
   static async isAuthenticated() {
     const session = await this.getSession();
-    return !!session;
+    return !!session; // !! es por el valor null que se podría dar.
   }
 }

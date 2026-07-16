@@ -1,0 +1,11 @@
+@media (max-width: 768px) {
+  .clients-table {
+    font-size: 0.8rem;
+    font-style: bold;
+    background-color: cyan;
+  }
+}
+
+.color-boton {
+    color : chartreuse;
+}

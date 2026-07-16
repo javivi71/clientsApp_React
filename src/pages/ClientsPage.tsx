@@ -1,3 +1,4 @@
+import { Geolocation } from "@capacitor/geolocation";
 import { useEffect, useState } from "react";
 import { ClientsService } from "../services/ClientsService";
 import { Client } from "../interfaces/Client";
@@ -9,12 +10,18 @@ import {
   IonHeader,
   IonPage,
   IonTitle,
+  IonToast,
   IonToolbar,
   useIonViewWillEnter,
 } from "@ionic/react";
+import { AuthService } from "../services/AuthService";
+import "./Clientes.css";
 
 export default function ClientsPage() {
+  const [showToast, setShowToast] = useState(false);
+
   const history = useHistory();
+  const [isLogged, setIsLogged] = useState(false);
   const [clients, setClients] = useState<Client[]>([]);
 
   // Paginación
@@ -45,8 +52,33 @@ export default function ClientsPage() {
     loadClients();
   }; // Fin deleteClient()
 
+  const logout = async () => {
+    try {
+      await AuthService.logout();
+      // Cambiar estado de logged
+      setIsLogged(false);
+      history.push("/login");
+    } catch (error) {
+      console.error(error);
+      alert("Error cerrando sesión");
+    }
+  };
+
+  const checkAuth = async () => {
+    const logged = await AuthService.isAuthenticated();
+    setIsLogged(logged);
+  };
+
+  const getLocation = async () => {
+    const position = await Geolocation.getCurrentPosition();
+    console.log(position.coords.latitude);
+    console.log(position.coords.longitude);
+  };
+
   useIonViewWillEnter(() => {
     loadClients();
+    checkAuth();
+    getLocation();
   }, []);
 
   return (
@@ -61,6 +93,18 @@ export default function ClientsPage() {
             <IonButton routerLink="/">Inicio </IonButton>
             <IonButton routerLink="/clients">Clientes </IonButton>
             <IonButton routerLink="/nuevo">Añadir Cliente </IonButton>
+
+            {!isLogged && (
+              <IonButton className="btn btn-primary" routerLink="/login">
+                LogIn
+              </IonButton>
+            )}
+
+            {isLogged && (
+              <IonButton className="btn btn-danger" onClick={logout}>
+                LogOut
+              </IonButton>
+            )}
           </IonButtons>
         </IonToolbar>
       </IonHeader>
@@ -71,19 +115,29 @@ export default function ClientsPage() {
             <IonTitle size="large">Blank</IonTitle>
           </IonToolbar>
         </IonHeader>
+        <IonToast
+          isOpen={showToast}
+          onDidDismiss={() => setShowToast(false)}
+          message="Listado de Clientes"
+          duration={2000}
+        />
 
-        <div className="container mt-4">
+        <IonButton onClick={() => setShowToast(true)}>Mostrar Toast</IonButton>
+
+        <IonButton onClick={getLocation}>Obtener GPS</IonButton>
+
+        <div className="container-fluid">
           <h2>Tabla de clientes</h2>
 
-          <table className="table table-bordered">
+          <table className="table table-responsive ">
             <thead>
               <tr>
-                <th>ID</th>
+                {/* <th>ID</th> */}
                 <th>Nombre</th>
                 <th>Correo</th>
-                <th>Importe de facturación</th>
-                <th colSpan={2}>Acciones</th>
-                <th>Importe</th>
+                {/* <th>Importe de facturación</th> */}
+                <th>Acciones</th>
+                {/* <th>Importe</th> */}
               </tr>
             </thead>
             <tbody>
@@ -91,23 +145,26 @@ export default function ClientsPage() {
                 currentClients.map(
                   (cliente) => (
                     <tr key={cliente.id}>
-                      <td>{cliente.id}</td>
+                      {/* <td>{cliente.id}</td> */}
                       <td>{cliente.name}</td>
                       <td>{cliente.email}</td>
-                      <td>{cliente.importe}</td>
-                      <td colSpan={2}>
-                        <IonButton routerLink={`/editar/${cliente.id}`}>
+                      <td>{Number(cliente.importe)}</td>
+                      <td>
+                        <IonButton
+                          className="actions-column"
+                          routerLink={`/editar/${cliente.id}`}
+                        >
                           Editar
                         </IonButton>
-                      </td>
 
-                      <td>
-                        <button
-                          className="btn btn-danger"
-                          onClick={() => deleteClient(Number(cliente.id))}
-                        >
-                          Eliminar
-                        </button>
+                        {isLogged && (
+                          <IonButton
+                            className="btn btn-danger actions-column"
+                            onClick={() => deleteClient(Number(cliente.id))}
+                          >
+                            Eliminar
+                          </IonButton>
+                        )}
                       </td>
                     </tr>
                   ), // Funcion de flecha

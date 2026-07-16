@@ -1,3 +1,6 @@
+
+import './EditClientPage.css';
+
 import {
   IonButton,
   IonButtons,
@@ -13,6 +16,7 @@ import { useEffect, useState } from "react";
 import { useHistory, useParams } from "react-router";
 import { ClientsService } from "../services/ClientsService";
 
+
 export default function EditClientPage() {
   const [client, setClient] = useState({ name: "", email: "", phone: "" , importe: 0.0});
   const { id } = useParams<{ id: string }>();
@@ -22,6 +26,8 @@ export default function EditClientPage() {
 /*   useEffect(() => {
     loadClient();
   }, []); */
+
+
 
 useIonViewWillEnter(()=>{
     loadClient();

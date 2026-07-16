@@ -41,7 +41,8 @@ import ClientsPage from "./pages/ClientsPage";
 import AddPage from "./pages/AddPage";
 import EditClientPage from "./pages/EditClientPage";
 import LoginPage from "./pages/LoginPage";
-import ProtectedRoutes from "./ProtectedRoutes";
+// import ProtectedRoutes from "./ProtectedRoutes";
+import ProtectedRoutes2 from "./components/ProtectedRoute2";
 
 setupIonicReact();
 
@@ -64,19 +65,17 @@ const App: React.FC = () => (
           <AddPage />
         </Route>
 
-        <Route exact path="/editar/:id">
-          <EditClientPage />
-        </Route>
+
 
         <Route exact path="/login">
           <LoginPage />
         </Route>
 
-        <ProtectedRoutes
-          path="/edit-client/:id"
+        <ProtectedRoutes2
+          path="/editar/:id"
           component={EditClientPage}
           exact
-        />
+        />   
 
       </IonRouterOutlet>
     </IonReactRouter>

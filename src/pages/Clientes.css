@@ -1,0 +1,34 @@
+.clients-table {
+  font-size: 1.2 rem;
+  background-color: #a600ff;
+}
+
+.actions-column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+div {
+  background-color: chartreuse;
+}
+
+
+
+.menor {
+  font-size: 0.6rem;
+  width: 100px;
+}
+
+.actions-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .clients-table {
+    font-size: 0.8rem;
+    background-color: yellow;
+  }
+}
