@@ -12,10 +12,17 @@ import {
 } from "@ionic/react";
 // import { useNavigate } from 'react-router-dom';  <- React Router 6
 
+import "./AddPage.css";
+
 export default function AddPage() {
   console.log("Nuevo cliente");
   const history = useHistory();
-  const [client, setClient] = useState({ name: "", email: "", phone: "", importe: 0.0 });
+  const [client, setClient] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    importe: 0.0,
+  });
 
   const save = async () => {
     await ClientsService.addClient(client);
@@ -47,23 +54,34 @@ export default function AddPage() {
           </IonToolbar>
         </IonHeader>
 
-        <div>
+        <div className="card" style={{ width: "18rem" }}>
           <h2>Nuevo cliente</h2>
-          <input placeholder="nombre"
+          <input
+            placeholder="nombre"
             onChange={(e) => setClient({ ...client, name: e.target.value })}
           />
-          <input placeholder="email"
+          <input
+            placeholder="email"
             onChange={(e) => setClient({ ...client, email: e.target.value })}
           />
-          <input placeholder="phone"
+          <input
+            placeholder="phone"
             onChange={(e) => setClient({ ...client, phone: e.target.value })}
           />
-          <input placeholder="importe"
-            onChange={(e) => setClient({ ...client, importe: Number(e.target.value)})}
+          <input
+            placeholder="importe"
+            onChange={(e) =>
+              setClient({ ...client, importe: Number(e.target.value) })
+            }
           />
           <button onClick={save}>Guardar</button>
-        </div>
 
+          <button className="btn btn-primary">
+            <i className="bi bi-plus-circle"></i>
+            Nuevo Cliente
+          </button>
+          
+        </div>
       </IonContent>
     </IonPage>
   );

@@ -123,6 +123,9 @@ export default function ClientsPage() {
         />
 
         <IonButton onClick={() => setShowToast(true)}>Mostrar Toast</IonButton>
+        <div className="alert alert-primary">
+          Total clientes: {clients.length}
+        </div>
 
         <IonButton onClick={getLocation}>Obtener GPS</IonButton>
 
@@ -172,6 +175,54 @@ export default function ClientsPage() {
               }
             </tbody>
           </table>
+
+          <div className="d-none d-md-block">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">First</th>
+                  <th scope="col">Last</th>
+                  <th scope="col">Handle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>Mark</td>
+                  <td>Otto</td>
+                  <td>@mdo</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>Jacob</td>
+                  <td>Thornton</td>
+                  <td>@fat</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>John</td>
+                  <td>Doe</td>
+                  <td>@social</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="d-block d-md-none">
+            <div className="card" style={{ width: "18rem" }}>
+              <div className="card-body">
+                <h5 className="card-title">Card title</h5>
+                <p className="card-text">
+                  Some quick example text to build on the card title and make up
+                  the bulk of the card content.
+                </p>
+                <a href="#" className="btn btn-primary">
+                  Go somewhere
+                </a>
+              </div>
+            </div>
+          </div>
 
           <div className="d-flex justify-content-center mt-3">
             {pageNumbers.map((page) => (

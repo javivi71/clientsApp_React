@@ -1,3 +1,10 @@
+:root {
+--primary: #2563eb;
+--success: #22c55e;
+--danger: #ef4444;
+--background: #f8fafc;
+}
+
 .clients-table {
   font-size: 1.2 rem;
   background-color: #a600ff;
@@ -12,8 +19,6 @@
 div {
   background-color: chartreuse;
 }
-
-
 
 .menor {
   font-size: 0.6rem;
@@ -31,4 +36,12 @@ div {
     font-size: 0.8rem;
     background-color: yellow;
   }
+}
+
+table {
+  /* Aplica la fuente que vinculaste en el index.html */
+  font-family: "Smooch Sans", sans-serif;
+  font-size: 18px;
+  color: #a600ff;
+  background-color: var(--success);
 }
