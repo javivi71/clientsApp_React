@@ -9,6 +9,7 @@ import {
   IonContent,
   IonHeader,
   IonPage,
+  IonSpinner,
   IonTitle,
   IonToast,
   IonToolbar,
@@ -19,6 +20,7 @@ import "./Clientes.css";
 
 export default function ClientsPage() {
   const [showToast, setShowToast] = useState(false);
+  const [search, setSearch] = useState("");
 
   const history = useHistory();
   const [isLogged, setIsLogged] = useState(false);
@@ -38,11 +40,20 @@ export default function ClientsPage() {
   }
   // Fin de paginación
 
+
+  const filteredClients = clients.filter((c) =>  c.name
+         .toLowerCase()
+         .includes(
+           search.toLowerCase()
+         )
+  );
+
   const loadClients = async () => {
     const datos = await ClientsService.getClients();
     setClients(datos);
   };
 
+  
   const deleteClient = async (id: number) => {
     const confirmDelete = window.confirm("¿Desea eliminar este cliente?");
     if (!confirmDelete) {
@@ -105,6 +116,15 @@ export default function ClientsPage() {
                 LogOut
               </IonButton>
             )}
+
+            <input
+              className="form-control"
+              placeholder="Buscar"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+
           </IonButtons>
         </IonToolbar>
       </IonHeader>
@@ -127,6 +147,10 @@ export default function ClientsPage() {
           Total clientes: {clients.length}
         </div>
 
+        {clients.length === 0 && (
+          <div className="alert alert-info">No existen clientes.</div>
+        )}
+
         <IonButton onClick={getLocation}>Obtener GPS</IonButton>
 
         <div className="container-fluid">
@@ -138,14 +162,15 @@ export default function ClientsPage() {
                 {/* <th>ID</th> */}
                 <th>Nombre</th>
                 <th>Correo</th>
-                {/* <th>Importe de facturación</th> */}
+                <th>Importe de facturación</th>
                 <th>Acciones</th>
                 {/* <th>Importe</th> */}
               </tr>
             </thead>
             <tbody>
               {
-                currentClients.map(
+                /* currentClients.map( */
+                filteredClients.map(
                   (cliente) => (
                     <tr key={cliente.id}>
                       {/* <td>{cliente.id}</td> */}
@@ -177,7 +202,7 @@ export default function ClientsPage() {
           </table>
 
           <div className="d-none d-md-block">
-            <table class="table">
+            <table className="table">
               <thead>
                 <tr>
                   <th scope="col">#</th>

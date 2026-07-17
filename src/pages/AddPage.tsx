@@ -9,6 +9,7 @@ import {
   IonButtons,
   IonButton,
   IonContent,
+  IonToast,
 } from "@ionic/react";
 // import { useNavigate } from 'react-router-dom';  <- React Router 6
 
@@ -24,10 +25,14 @@ export default function AddPage() {
     importe: 0.0,
   });
 
+  const [showToast, setShowToast] = useState(false);
+    
+
   const save = async () => {
     await ClientsService.addClient(client);
+    setShowToast(true);
     // const navigate = useNavigate(); <- React Router 6
-    history.push("/clients");
+     history.push("/clients");
   };
 
   return (
@@ -76,11 +81,16 @@ export default function AddPage() {
           />
           <button onClick={save}>Guardar</button>
 
+          <IonToast
+            isOpen={showToast}
+            message="Cliente guardado"
+            duration={2000}
+          />
+
           <button className="btn btn-primary">
             <i className="bi bi-plus-circle"></i>
             Nuevo Cliente
           </button>
-          
         </div>
       </IonContent>
     </IonPage>
